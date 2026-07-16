@@ -1,0 +1,176 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.1/dist/css/bootstrap.min.css" rel="stylesheet"
+        integrity="sha384-4bw+/aepP/YC94hEpVNVgiZdgIC5+VKNBQNGCHeKRQN+PtmoHDEXuppvnDJzQIu9" crossorigin="anonymous">
+    <script src="https://www.myersdaily.org/joseph/javascript/md5.js"></script> <!-- Codifica md5 -->
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.1/dist/js/bootstrap.bundle.min.js"></script>
+    <link rel="stylesheet" href="../../css/style.css">
+    <script src="../../js/lib.js"></script>
+    <link rel="icon" type="image/png" href="../../img/favicon.png">
+    <title>AFSE</title>
+</head>
+
+<body>
+    <nav class="navbar">
+        <div class="container-fluid">
+            <a href="../dashboard/homepage.html"><img src="../../img/favicon.png" style="max-width: 65px;" alt=""></a>
+            <a class="navbar-brand" href="../dashboard/homepage.html" id="AFSE" style="margin-left: 15px;">AFSE</a>
+
+            <h1
+                style="text-decoration: none; font-weight: bold; font-size: 45px; color: transparent; -webkit-text-stroke: 1.5px white; margin-left: 100px;">
+                ACQUISTO CREDITI</h1>
+
+            <p class="d-none" id="benvenuto"></p>
+            <p class="d-none" id="crediti"></p>
+
+            <button class="navbar-toggler" type="button" data-bs-toggle="collapse"
+                data-bs-target="#navbarSupportedContent" aria-controls="navbarSupportedContent" aria-expanded="false"
+                aria-label="Toggle navigation">
+                <span class="navbar-toggler-icon"></span>
+            </button>
+
+
+            <div class="collapse navbar-collapse " id="navbarSupportedContent">
+                <ul class="navbar-nav me-auto mb-2 mb-lg-0 ">
+
+                    <li class="nav-item text-end">
+                        <a class="nav-link active" aria-current="page" href="../album/album.html">Il tuo album</a>
+                    </li>
+
+
+                    <li class="nav-item text-end">
+                        <a class="nav-link active" aria-current="page" href="../store/acquistopacchetti.html">Acquista
+                            figurine e crediti</a>
+                    </li>
+
+                    <li class="nav-item text-end">
+                        <a class="nav-link active" aria-current="page" href="../trading/scambiofigurine.html">Scambio figurine</a>
+                    </li>
+
+                    <li class="nav-item dropdown text-end">
+                        <a class="nav-link dropdown-toggle" href="#" role="button" data-bs-toggle="dropdown"
+                            aria-expanded="false" style="color: #000">
+                            Gestione profilo
+                        </a>
+                        <ul class="dropdown-menu">
+                            <li><a class="dropdown-item" href="../profile/editnickname.html">Modifica
+                                    nickname</a>
+                            </li>
+                            <li><a class="dropdown-item" href="../profile/editmail.html">Modifica mail</a></li>
+                            <li><a class="dropdown-item" href="../profile/editpassword.html">Modifica
+                                    password</a>
+                            </li>
+                            <li><a class="dropdown-item" href="../store/cartapagamento.html">Metodo di pagamento</a></li>
+                            <li><a class="dropdown-item" href="../profile/cancellaprofilo.html">Cancella il tuo profilo e i tuoi
+                                    dati</a></li>
+                        </ul>
+                    </li>
+
+                    <li class="nav-item text-end">
+                        <a class="nav-link active" aria-current="page" href="../auth/login.html">Esci</a>
+                    </li>
+
+
+                </ul>
+            </div>
+        </div>
+    </nav>
+
+    <a href="../dashboard/homepage.html">
+        <img style="max-width: 50px; margin:7px; position: absolute;" src="../../img/home.png" alt="Book Icon">
+    </a>
+    <div class="container">
+        <!-- ACQUISTO PACCHETTI-->
+        <div class="pacchettiDisponibili">
+            <h2>Acquisto pacchetti</h2>
+            <p class="d-none" id="errore">Crediti insufficiente</p>
+            <div class="card-container" id="sezionePacchetti" style="display: flex; flex-wrap: wrap; gap: 20px;">
+                <div class="card" style="width: 18rem;">
+                    <img src="../../img/pacchetto.png" class="img-fluid card-img-top" alt="...">
+                    <div class="card-body">
+                        <h5 class="card-title">1 Pacchetto (5 carte)</h5>
+                        <p class="card-text"></p>
+                        <button
+                            onclick="document.getElementById('errore').classList.add('d-none'); controlloCreditiAcquisto(1)">
+                            Acquista 1
+                            pacchetto </button>
+                    </div>
+                </div>
+
+                <div class="card" style="width: 18rem;">
+                    <img src="../../img/pacchetto.png" class="img-fluid card-img-top" alt="...">
+                    <div class="card-body">
+                        <h5 class="card-title">5 Pacchetti</h5>
+                        <p class="card-text"></p>
+                        <button
+                            onclick="document.getElementById('errore').classList.add('d-none'); controlloCreditiAcquisto(5)">
+                            Acquista 5
+                            pacchetti </button>
+                    </div>
+                </div>
+
+                <div class="card" style="width: 18rem;">
+                    <img src="../../img/pacchetto.png" class="img-fluid card-img-top" alt="...">
+                    <div class="card-body">
+                        <h5 class="card-title">10 Pacchetti</h5>
+                        <p class="card-text"></p>
+                        <button
+                            onclick="document.getElementById('errore').classList.add('d-none'); controlloCreditiAcquisto(10)">
+                            Acquista 10
+                            pacchetti </button>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- ACQUISTO CREDITI-->
+        <div class="creditiDisponibili">
+            <h2>Acquisto crediti</h2>
+            <p class="d-none" id="erroreCarta">Per acquistare i crediti aggiorna i dati di pagamento <a
+                    href="../store/cartapagamento.html">qui</a></p>
+
+            <div class="card-container" id="sezionePacchetti" style="display: flex; flex-wrap: wrap; gap: 20px;">
+                <div class="card" style="width: 18rem;">
+                    <img src="../../img/crediti.png" class="img-fluid card-img-top" alt="...">
+                    <div class="card-body">
+                        <h5 class="card-title">5 crediti</h5>
+                        <button onclick="acquistaCrediti(5)">
+                            Acquista 5 crediti </button>
+                    </div>
+                </div>
+
+                <div class="card" style="width: 18rem;">
+                    <img src="../../img/crediti.png" class="img-fluid card-img-top" alt="...">
+                    <div class="card-body">
+                        <h5 class="card-title">10 crediti</h5>
+                        <button onclick="acquistaCrediti(10)">
+                            Acquista 10 crediti </button>
+                    </div>
+                </div>
+
+                <div class="card" style="width: 18rem;">
+                    <img src="../../img/crediti.png" class="img-fluid card-img-top" alt="...">
+                    <div class="card-body">
+                        <h5 class="card-title">25 crediti</h5>
+                        <button onclick="acquistaCrediti(25)">
+                            Acquista 25 crediti </button>
+                    </div>
+                </div>
+
+            </div>
+        </div>
+    </div>
+
+
+
+</body>
+
+<script>
+    logged()
+</script>
+
+</html>

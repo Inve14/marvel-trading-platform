@@ -1,0 +1,68 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.1/dist/css/bootstrap.min.css" rel="stylesheet"
+        integrity="sha384-4bw+/aepP/YC94hEpVNVgiZdgIC5+VKNBQNGCHeKRQN+PtmoHDEXuppvnDJzQIu9" crossorigin="anonymous"
+        href="https://maxcdn.bootstrapcdn.com/bootstrap/4.5.2/css/bootstrap.min.css">
+    <link rel="stylesheet" href="../../css/style.css">
+    <script src="https://www.myersdaily.org/joseph/javascript/md5.js"></script> <!-- Codifica md5 -->
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.1/dist/js/bootstrap.bundle.min.js"></script>
+    <script src="../../js/lib.js"></script>
+    <link rel="icon" type="image/png" href="../../img/favicon.png">
+    <title>AFSE</title>
+</head>
+
+<body>
+    <div class="container" id="contenitoreCard">
+        <div id="sezioneCard" class="card-container">
+            <div class="card d-none" id="cardSingola">
+                <img src="..." class="imgSingola" alt="...">
+                <div class="card-body">
+                    <h5 class="titolo"></h5>
+                    <p class="descrizione"></p>
+                    <p class="quantità"></p>
+                    <div class="card-text-container">
+                        <h4 class="section-title toggle-title" data-target="comics">Comics</h4>
+                        <div class="comics toggle-content"></div>
+                    </div>
+                    <p class="comics"></p>
+                    <div class="card-text-container">
+                        <h4 class="section-title toggle-title" data-target="series">Series</h4>
+                        <div class="series toggle-content"></div>
+                    </div>
+                    <p class="series"></p>
+                    <div class="card-text-container">
+                        <h4 class="section-title toggle-title" data-target="events">Events</h4>
+                        <div class="events toggle-content"></div>
+                    </div>
+                    <p class="events"></p>
+                </div>
+            </div>
+        </div>
+    </div>
+
+
+
+
+</body>
+
+<script>
+    mostraFigurina()
+    document.addEventListener("DOMContentLoaded", function () {
+        const toggleTitles = document.querySelectorAll(".toggle-title");
+
+        toggleTitles.forEach(title => {
+            title.addEventListener("click", function () {
+                const target = this.getAttribute("data-target");
+                const content = document.querySelector(`.${target}.toggle-content`);
+                content.classList.toggle("active");
+            });
+        });
+    });
+</script>
+
+
+</html>

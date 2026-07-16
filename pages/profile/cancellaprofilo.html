@@ -1,0 +1,96 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.1/dist/css/bootstrap.min.css" rel="stylesheet"
+        integrity="sha384-4bw+/aepP/YC94hEpVNVgiZdgIC5+VKNBQNGCHeKRQN+PtmoHDEXuppvnDJzQIu9" crossorigin="anonymous">
+    <script src="https://www.myersdaily.org/joseph/javascript/md5.js"></script> <!-- Codifica md5 -->
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.1/dist/js/bootstrap.bundle.min.js"></script>
+    <link rel="stylesheet" href="../../css/style.css">
+    <script src="../../js/lib.js"></script>
+    <link rel="icon" type="image/png" href="../../img/favicon.png">
+    <title>AFSE</title>
+</head>
+
+<body>
+    <nav class="navbar">
+        <div class="container-fluid">
+            <a href="../dashboard/homepage.html"><img src="../../img/favicon.png" style="max-width: 65px;" alt=""></a>
+            <a class="navbar-brand" href="../dashboard/homepage.html" id="AFSE">AFSE</a>
+
+            <p class="d-none" id="benvenuto"></p>
+            <p class="d-none" id="crediti"></p>
+
+            <button class="navbar-toggler" type="button" data-bs-toggle="collapse"
+                data-bs-target="#navbarSupportedContent" aria-controls="navbarSupportedContent" aria-expanded="false"
+                aria-label="Toggle navigation">
+                <span class="navbar-toggler-icon"></span>
+            </button>
+
+            <div class="collapse navbar-collapse " id="navbarSupportedContent">
+                <ul class="navbar-nav me-auto mb-2 mb-lg-0 ">
+
+                    <li class="nav-item text-end">
+                        <a class="nav-link active" aria-current="page" href="../album/album.html">Il tuo album</a>
+                    </li>
+
+
+                    <li class="nav-item text-end">
+                        <a class="nav-link active" aria-current="page" href="../store/acquistopacchetti.html">Acquista
+                            figurine e crediti</a>
+                    </li>
+
+                    <li class="nav-item text-end">
+                        <a class="nav-link active" aria-current="page" href="../trading/scambiofigurine.html">Scambio figurine</a>
+                    </li>
+
+                    <li class="nav-item dropdown text-end">
+                        <a class="nav-link dropdown-toggle" href="#" role="button" data-bs-toggle="dropdown"
+                            aria-expanded="false" style="color: #000">
+                            Gestione profilo
+                        </a>
+                        <ul class="dropdown-menu">
+                            <li><a class="dropdown-item" href="../profile/editnickname.html">Modifica
+                                    nickname</a>
+                            </li>
+                            <li><a class="dropdown-item" href="../profile/editmail.html">Modifica mail</a></li>
+                            <li><a class="dropdown-item" href="../profile/editpassword.html">Modifica
+                                    password</a>
+                            </li>
+                            <li><a class="dropdown-item" href="../store/cartapagamento.html">Metodo di pagamento</a></li>
+                            <li><a class="dropdown-item" href="../profile/cancellaprofilo.html">Cancella il tuo profilo e i tuoi
+                                    dati</a></li>
+                        </ul>
+                    </li>
+
+                    <li class="nav-item text-end">
+                        <a class="nav-link active" aria-current="page" href="../auth/login.html">Esci</a>
+                    </li>
+
+
+                </ul>
+            </div>
+        </div>
+    </nav>
+
+    <div class="container">
+        <h2 style="margin-left: 0%;">Cancellazione profilo</h2>
+        <h5>La cancellazione del profilo è irreversibile, sei sicuro di voler continuare?</h5>
+        <div style="margin-top: 30px;">
+            <a class="btn btn-primary" href="../dashboard/homepage.html">Annulla</a>
+            <a class="btn" style="background-color: red; color: white;" onclick="rimuoviUtente()"
+                href="../auth/registrazione.html">Cancella
+                profilo</a>
+        </div>
+    </div>
+
+</body>
+
+<script>
+    logged()
+
+</script>
+
+</html>

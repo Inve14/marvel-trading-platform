@@ -1,0 +1,148 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.1/dist/css/bootstrap.min.css" rel="stylesheet"
+        integrity="sha384-4bw+/aepP/YC94hEpVNVgiZdgIC5+VKNBQNGCHeKRQN+PtmoHDEXuppvnDJzQIu9" crossorigin="anonymous"
+        href="https://maxcdn.bootstrapcdn.com/bootstrap/4.5.2/css/bootstrap.min.css">
+    <link rel="stylesheet" href="../../css/style.css">
+    <script src="https://www.myersdaily.org/joseph/javascript/md5.js"></script> <!-- Codifica md5 -->
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.1/dist/js/bootstrap.bundle.min.js"></script>
+    <script src="../../js/lib.js"></script>
+    <link rel="icon" type="image/png" href="../../img/favicon.png">
+    <title>AFSE</title>
+</head>
+
+<body>
+    <nav class="navbar">
+        <div class="container-fluid">
+            <a href="../dashboard/homepage.html"><img src="../../img/favicon.png" style="max-width: 65px;" alt=""></a>
+            <a class="navbar-brand" href="../dashboard/homepage.html" id="AFSE">AFSE</a>
+
+            <h1
+                style="text-decoration: none; font-weight: bold; font-size: 45px; color: transparent; -webkit-text-stroke: 1.5px white; margin-left: 100px;">
+                HOMEPAGE</h1>
+
+            <p class="d-none" id="benvenuto"></p>
+            <p class="d-none" id="crediti"></p>
+
+            <button class="navbar-toggler" type="button" data-bs-toggle="collapse"
+                data-bs-target="#navbarSupportedContent" aria-controls="navbarSupportedContent" aria-expanded="false"
+                aria-label="Toggle navigation">
+                <span class="navbar-toggler-icon"></span>
+            </button>
+
+            <div class="collapse navbar-collapse " id="navbarSupportedContent">
+                <ul class="navbar-nav me-auto mb-2 mb-lg-0 ">
+
+                    <li class="nav-item text-end">
+                        <a class="nav-link active" aria-current="page" href="../album/album.html">Il tuo album</a>
+                    </li>
+
+
+                    <li class="nav-item text-end">
+                        <a class="nav-link active" aria-current="page" href="../store/acquistopacchetti.html">Acquista
+                            figurine e crediti</a>
+                    </li>
+
+                    <li class="nav-item text-end">
+                        <a class="nav-link active" aria-current="page" href="../trading/scambiofigurine.html">Scambio
+                            figurine</a>
+                    </li>
+
+                    <li class="nav-item dropdown text-end">
+                        <a class="nav-link dropdown-toggle" href="#" role="button" data-bs-toggle="dropdown"
+                            aria-expanded="false" style="color: #000">
+                            Gestione profilo
+                        </a>
+                        <ul class="dropdown-menu">
+                            <li><a class="dropdown-item" href="../profile/editnickname.html">Modifica
+                                    nickname</a>
+                            </li>
+                            <li><a class="dropdown-item" href="../profile/editmail.html">Modifica mail</a></li>
+                            <li><a class="dropdown-item" href="../profile/editpassword.html">Modifica
+                                    password</a>
+                            </li>
+                            <li><a class="dropdown-item" href="../store/cartapagamento.html">Metodo di pagamento</a></li>
+                            <li><a class="dropdown-item" href="../profile/cancellaprofilo.html">Cancella il tuo profilo e i
+                                    tuoi
+                                    dati</a></li>
+                        </ul>
+                    </li>
+
+                    <li class="nav-item text-end">
+                        <a class="nav-link active" aria-current="page" href="../auth/login.html">Esci</a>
+                    </li>
+
+
+                </ul>
+            </div>
+        </div>
+    </nav>
+
+
+    <h1 id="proposteScambio" class="d-none">Le proposte di scambio degli utenti</h1>
+    <div id="proposta" class="d-none">
+        <div class="proposta-container">
+            <h3 class="stringa1"></h3>
+            <img src="..." class="img1 card-img-top" alt="...">
+            <h4 class="stringa2"></h4>
+            <img src="..." class="img2 card-img-top" alt="...">
+            <button id="buttonAccetta" onclick="accettaScambio(this.parentElement.parentElement)">Accetta
+                scambio</button>
+            <button id="buttonRifiuta" onclick="rifiutaScambio(this.parentElement.parentElement)">Rifiuta</button>
+        </div>
+    </div>
+
+
+
+    <a href="../album/album.html">
+        <img id="libro" src="../../img/libro.jpeg" alt="Book Icon">
+    </a>
+    <h1>Il tuo album completo</h1>
+    <div id="albumCarousel" class="carousel slide position-relative" data-bs-ride="carousel">
+        <button style="max-width: 10%;" class="carousel-control-prev" type="button" data-bs-target="#albumCarousel"
+            data-bs-slide="prev" id="prev">
+            <span style="background-color: #000;" class="carousel-control-prev-icon" aria-hidden="true"
+                onclick="window.location.href = 'homepage.html'"></span>
+            <span class="visually-hidden">Previous</span>
+        </button>
+        <div class="container" style="max-width: 80%; align-items: center;">
+            <div id="sezioneCard" class="card-container" style="display: flex; flex-wrap: wrap; gap: 25px;">
+                <div class="card d-none" style="width: 16rem;" id="card">
+                    <a onclick="paginaFigurina(this.parentElement)"><img src="..." class="img-fluid card-img-top"
+                            alt="..."></a>
+                    <div class="card-body">
+                        <h5 class="card-title"></h5>
+                        <p class="card-text"></p>
+                    </div>
+                </div>
+            </div>
+        </div>
+        <button style="max-width: 10%;" class="carousel-control-next" type="button" data-bs-target="#albumCarousel"
+            data-bs-slide="next" id="next">
+            <span style="background-color: #000;" class="carousel-control-next-icon" aria-hidden="true"
+                onclick="window.location.href = 'homepage.html'"></span>
+            <span class="visually-hidden">Next</span>
+        </button>
+        <p id="albumvuoto" class="d-none">Non hai ancora figurine nel tuo album, <a
+                href="../store/acquistopacchetti.html">acquista</a> il tuo
+            primo pacchetto
+        </p>
+    </div>
+
+
+
+
+</body>
+
+<script>
+    logged()
+    visualizzaScambiUtenti()
+    mostra8figurine()
+</script>
+
+
+</html>

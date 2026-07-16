@@ -1,0 +1,66 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.2.3/dist/css/bootstrap.min.css" rel="stylesheet"
+        integrity="sha384-rbsA2VBKQhggwzxH7pPCaAqO46MgnOM80zW1RWuH61DGLwZJEdK2Kadq2F9CUG65" crossorigin="anonymous">
+    <script src="../../js/lib.js"></script>
+    <link rel="stylesheet" href="../../css/style.css">
+    <link rel="icon" type="image/png" href="../../img/favicon.png">
+
+    <title>Login</title>
+</head>
+
+<body>
+
+    <div class="container">
+        <form class="row g-3">
+            <h2 id="titleLogin">Benvenuto su AFSE, inserisci le tue credenziali per accedere al tuo album</h2>
+            <!-- EMAIL o NICKNAME-->
+            <div class="col-md-6">
+                <label class="form-label">Email o Nickname</label>
+                <input type="email" class="form-control" id="mailORnickname"
+                    onclick="document.getElementById('erroreLogin').classList.add('d-none')">
+            </div>
+
+            <div class="col-md-6">
+                <label for="password" class="form-label">Password</label>
+                <input type="password" class="form-control" id="password"
+                    onclick="document.getElementById('erroreLogin').classList.add('d-none')">
+                <!-- OCCHIO MOSTRA PASSWORD-->
+                <div class="col-md-1" id="sezioneOcchio" style="margin-left: 90%;">
+                    <button id="occhio" type="button" class="btn btn-primary bottone" onclick="stileOcchi()"><img
+                            src="../../img/eye-open.png" height="28px" width="28px"></button>
+                </div>
+            </div>
+
+
+            <!--(sezione inutile, serve solamente per la funzione dell'occhio) -->
+            <div class="col-md-6 d-none">
+                <label for="confermaPassword" class="form-label">Conferma Password</label>
+                <input type="password" class="form-control" id="confermaPassword" onkeyup="controlloConfermaPassword()">
+                <p id="confermaPasswordTesto" class="d-none">Le due password non corrispondono</p>
+
+            </div>
+
+
+            <div class="col-12">
+                <button style="margin-left: 0px; margin-top: 0px; font-size: 20px;" type="button"
+                    class="btn btn-primary" onclick="login()">Login</button>
+                <p id="erroreLogin" class="d-none">Email/Nickname o Password errati</p>
+            </div>
+
+            <p id="registrazione">Non sei ancora iscritto <a href="../auth/registrazione.html">clicca qui</a></p>
+
+
+        </form>
+    </div>
+
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.1/dist/js/bootstrap.bundle.min.js"></script>
+
+
+</body>
+
+</html>
